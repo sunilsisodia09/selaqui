@@ -1,0 +1,538 @@
+
+/* =========================================
+   DDPS PAGE HERO
+========================================= */
+
+.page-hero {
+  --hero-green: #a8d98b;
+  --hero-primary: #477a35;
+  --hero-dark: #10251a;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 430px;
+  height: clamp(430px, 42vw, 560px);
+
+  margin: 0;
+  overflow: hidden;
+
+  color: #ffffff;
+  background: #10251a;
+}
+
+/* VIDEO BACKGROUND */
+
+.page-hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #10251a;
+}
+
+.page-hero-video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* DARK GREEN OVERLAY */
+
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 28, 17, 0.94) 0%,
+      rgba(12, 39, 22, 0.83) 42%,
+      rgba(14, 43, 25, 0.48) 75%,
+      rgba(8, 28, 17, 0.36) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(7, 25, 15, 0.68),
+      transparent 55%
+    );
+}
+
+/* SUBTLE PATTERN */
+
+.page-hero-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: linear-gradient(
+    90deg,
+    black,
+    transparent 85%
+  );
+}
+
+/* DECORATIVE CIRCLES */
+
+.page-hero-decoration {
+  position: absolute;
+  z-index: -1;
+
+  pointer-events: none;
+
+  border: 1px solid rgba(168, 217, 139, 0.22);
+  border-radius: 50%;
+}
+
+.page-hero-decoration-one {
+  width: 360px;
+  height: 360px;
+
+  top: -160px;
+  right: 8%;
+}
+
+.page-hero-decoration-two {
+  width: 230px;
+  height: 230px;
+
+  right: 18%;
+  bottom: -145px;
+
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* CONTENT */
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(1320px, 90%);
+  margin: 0 auto;
+
+  padding-top: 35px;
+  padding-bottom: 65px;
+}
+
+/* BREADCRUMB */
+
+.page-hero-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 32px;
+
+  color: rgba(255, 255, 255, 0.7);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.page-hero-breadcrumb a {
+  color: var(--hero-green);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.page-hero-breadcrumb a:hover {
+  color: #ffffff;
+}
+
+.page-hero-breadcrumb svg {
+  opacity: 0.7;
+}
+
+.page-hero-breadcrumb span:last-child {
+  color: #ffffff;
+}
+
+/* HEADING */
+
+.page-hero-heading {
+  max-width: 850px;
+}
+
+/* EYEBROW */
+
+.page-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 0 17px;
+
+  color: var(--hero-green);
+
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2.5px;
+  line-height: 1.5;
+}
+
+.page-hero-eyebrow-line {
+  display: inline-block;
+
+  width: 38px;
+  height: 2px;
+
+  background: var(--hero-green);
+}
+
+/* TITLE */
+
+.page-hero-heading h1 {
+  max-width: 850px;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(43px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -2px;
+
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* DESCRIPTION */
+
+.page-hero-desc {
+  max-width: 680px;
+
+  margin: 22px 0 0;
+
+  color: rgba(255, 255, 255, 0.86);
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* ACCENT */
+
+.page-hero-accent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 28px;
+}
+
+.page-hero-accent span {
+  display: block;
+
+  height: 4px;
+  border-radius: 10px;
+
+  background: var(--hero-green);
+}
+
+.page-hero-accent span:nth-child(1) {
+  width: 42px;
+}
+
+.page-hero-accent span:nth-child(2) {
+  width: 17px;
+  opacity: 0.7;
+}
+
+.page-hero-accent span:nth-child(3) {
+  width: 7px;
+  opacity: 0.45;
+}
+
+/* BOTTOM BAR */
+
+.page-hero-bottom {
+  position: absolute;
+  z-index: 3;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(8, 28, 17, 0.35);
+}
+
+.page-hero-bottom-inner {
+  width: min(1320px, 90%);
+  min-height: 55px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.page-hero-bottom-inner span {
+  color: rgba(255, 255, 255, 0.82);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* =========================================
+   LARGE LAPTOP
+========================================= */
+
+@media (min-width: 1500px) {
+  .page-hero {
+    height: 560px;
+  }
+
+  .page-hero-content,
+  .page-hero-bottom-inner {
+    width: min(1380px, 88%);
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .page-hero {
+    height: 460px;
+    min-height: 460px;
+  }
+
+  .page-hero-heading {
+    max-width: 750px;
+  }
+
+  .page-hero-heading h1 {
+    font-size: clamp(42px, 5.8vw, 65px);
+  }
+
+  .page-hero-content {
+    width: 90%;
+  }
+
+  .page-hero-desc {
+    max-width: 600px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .page-hero {
+    height: 420px;
+    min-height: 420px;
+  }
+
+  .page-hero-content {
+    padding-top: 25px;
+    padding-bottom: 65px;
+  }
+
+  .page-hero-breadcrumb {
+    margin-bottom: 27px;
+  }
+
+  .page-hero-heading h1 {
+    font-size: clamp(40px, 7vw, 58px);
+    letter-spacing: -1.5px;
+  }
+
+  .page-hero-desc {
+    max-width: 560px;
+    font-size: 14px;
+  }
+
+  .page-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 28, 17, 0.92),
+        rgba(12, 39, 22, 0.68)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(7, 25, 15, 0.55),
+        transparent
+      );
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .page-hero {
+    height: auto;
+    min-height: 390px;
+    align-items: center;
+  }
+
+  .page-hero-video {
+    object-position: center center;
+  }
+
+  .page-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 28, 17, 0.91),
+        rgba(12, 39, 22, 0.76)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(7, 25, 15, 0.65),
+        transparent
+      );
+  }
+
+  .page-hero-content {
+    width: 90%;
+    padding-top: 55px;
+    padding-bottom: 95px;
+  }
+
+  .page-hero-breadcrumb {
+    gap: 8px;
+    margin-bottom: 27px;
+    font-size: 11px;
+  }
+
+  .page-hero-eyebrow {
+    gap: 9px;
+    margin-bottom: 14px;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+
+  .page-hero-eyebrow-line {
+    width: 27px;
+  }
+
+  .page-hero-heading h1 {
+    font-size: clamp(37px, 10vw, 49px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+  }
+
+  .page-hero-desc {
+    max-width: 100%;
+    margin-top: 17px;
+
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .page-hero-accent {
+    margin-top: 22px;
+  }
+
+  .page-hero-decoration-one {
+    width: 230px;
+    height: 230px;
+    right: -100px;
+    top: -80px;
+  }
+
+  .page-hero-decoration-two {
+    width: 160px;
+    height: 160px;
+    right: -45px;
+    bottom: 35px;
+  }
+
+  .page-hero-bottom-inner {
+    width: 90%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .page-hero-bottom-inner span {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+    text-align: center;
+  }
+
+  .page-hero-bottom-inner span:last-child {
+    display: none;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .page-hero {
+    min-height: 370px;
+  }
+
+  .page-hero-content {
+    padding-top: 48px;
+    padding-bottom: 85px;
+  }
+
+  .page-hero-heading h1 {
+    font-size: 36px;
+  }
+
+  .page-hero-desc {
+    font-size: 12px;
+  }
+
+  .page-hero-bottom-inner span {
+    font-size: 7px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero *,
+  .page-hero *::before,
+  .page-hero *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

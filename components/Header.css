@@ -1,0 +1,784 @@
+
+:root {
+  --dd-green: #a8d98b;
+  --dd-green-dark: #5c963d;
+  --dd-green-light: #eff8e9;
+  --dd-black: #151a16;
+  --dd-text: #333b35;
+  --dd-muted: #747d75;
+  --dd-white: #ffffff;
+  --dd-border: #e7eee3;
+}
+
+/* ========================================
+   MAIN HEADER
+======================================== */
+
+.dd-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  width: 100%;
+  background: var(--dd-white);
+  box-shadow: 0 5px 24px rgba(24, 43, 24, 0.08);
+}
+
+/* ========================================
+   TOP BAR
+======================================== */
+
+.dd-topbar {
+  position: relative;
+  z-index: 2;
+  background: #17231b;
+  color: #ffffff;
+}
+
+.dd-topbar-inner {
+  width: min(1500px, 94%);
+  min-height: 36px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dd-topbar-message {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+.dd-topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.dd-topbar-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.25s ease;
+}
+
+.dd-topbar-links a:hover {
+  color: var(--dd-green);
+}
+
+/* ========================================
+   MAIN NAVIGATION BAR
+======================================== */
+
+.dd-main-header {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--dd-border);
+}
+
+.dd-main-inner {
+  width: min(1500px, 96%);
+  min-height: 90px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ========================================
+   SCHOOL LOGO AND BRAND
+======================================== */
+
+.dd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  color: var(--dd-black);
+  text-decoration: none;
+}
+
+/* Larger desktop logo */
+.dd-brand-logo {
+  width: 145px;
+  height: 82px;
+  flex: 0 0 145px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: visible;
+  background: transparent;
+}
+
+/* SCHOOL LOGO - BIGGER DISPLAY */
+.dd-brand-logo {
+  width: 160px !important;
+  height: 90px !important;
+  flex: 0 0 160px !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: visible !important;
+  background: transparent;
+}
+
+.dd-brand-logo img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
+  transform: scale(1.65);
+  transform-origin: left center;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .dd-brand-logo {
+    width: 145px !important;
+    height: 90px !important;
+    flex-basis: 135px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .dd-brand-logo {
+    width: 110px !important;
+    height: 70px !important;
+    flex-basis: 110px !important;
+  }
+
+  .dd-brand-logo img {
+    transform: scale(1.2);
+  }
+}
+
+/* Mobile menu logo */
+.dd-mobile-panel-heading .dd-brand-logo {
+  width: 110px !important;
+  height: 70px !important;
+  flex-basis: 110px !important;
+}
+
+
+.dd-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dd-brand-text strong {
+  color: #17231b;
+  font-size: 17px;
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -0.35px;
+  white-space: nowrap;
+}
+
+.dd-brand-text span {
+  color: var(--dd-green-dark);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.35px;
+  white-space: nowrap;
+}
+
+/* ========================================
+   DESKTOP NAVIGATION
+======================================== */
+
+.dd-desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.dd-nav-item {
+  position: relative;
+}
+
+.dd-nav-link {
+  min-height: 50px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #242b25;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+.dd-nav-link:hover,
+.dd-nav-link.active {
+  color: #315d26;
+  background: var(--dd-green-light);
+}
+
+.dd-nav-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.dd-nav-link svg.rotate,
+.dd-mobile-nav-link svg.rotate {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   DESKTOP DROPDOWN
+======================================== */
+
+.dd-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10010;
+  width: 270px;
+  padding: 10px;
+  border: 1px solid var(--dd-border);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 15px 40px rgba(24, 43, 24, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dd-nav-item:hover .dd-dropdown-menu,
+.dd-dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dd-dropdown-menu a {
+  min-height: 45px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 7px;
+  color: #343c35;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 550;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.dd-dropdown-menu a:hover {
+  color: #315d26;
+  background: var(--dd-green-light);
+}
+
+.dd-dropdown-menu a svg {
+  flex-shrink: 0;
+  color: var(--dd-green-dark);
+}
+
+/* ========================================
+   ENQUIRE BUTTON
+======================================== */
+
+.dd-enquire-btn {
+  min-height: 49px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+  border: 1px solid #79b85a;
+  border-radius: 8px;
+  background: #83bd63;
+  color: #13220f;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 750;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.dd-enquire-btn:hover {
+  color: #ffffff;
+  background: #315d26;
+  border-color: #315d26;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(49, 93, 38, 0.2);
+}
+
+/* ========================================
+   MOBILE MENU BUTTON
+======================================== */
+
+.dd-mobile-toggle {
+  width: 46px;
+  height: 46px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dd-border);
+  border-radius: 8px;
+  background: var(--dd-green-light);
+  color: #243522;
+  cursor: pointer;
+}
+
+/* ========================================
+   MOBILE BACKDROP
+======================================== */
+
+.dd-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(10, 19, 12, 0.58);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.dd-mobile-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ========================================
+   MOBILE PANEL
+======================================== */
+
+.dd-mobile-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 10001;
+  width: min(450px, 92%);
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0 22px 25px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #ffffff;
+  box-shadow: -15px 0 45px rgba(0, 0, 0, 0.14);
+  transform: translateX(105%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  visibility: hidden;
+}
+
+.dd-mobile-panel.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Mobile panel heading */
+
+.dd-mobile-panel-heading {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  min-height: 88px;
+  margin: 0 -22px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--dd-border);
+}
+
+.dd-mobile-panel-heading .dd-brand-logo {
+  width: 100px;
+  height: 65px;
+  flex: 0 0 100px;
+}
+
+.dd-mobile-panel-heading .dd-brand-text strong {
+  font-size: 14px;
+}
+
+.dd-mobile-panel-heading .dd-brand-text span {
+  font-size: 9px;
+}
+
+/* Close button */
+
+.dd-mobile-close {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: var(--dd-green-light);
+  color: #243522;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.dd-mobile-close:hover {
+  color: #ffffff;
+  background: #315d26;
+}
+
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
+.dd-mobile-nav {
+  padding: 14px 0;
+}
+
+.dd-mobile-nav-item {
+  border-bottom: 1px solid #edf1eb;
+}
+
+.dd-mobile-nav-link {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: #202920;
+  text-align: left;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.dd-mobile-nav-link:hover {
+  color: var(--dd-green-dark);
+}
+
+.dd-mobile-nav-link svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+/* Mobile submenu */
+
+.dd-mobile-submenu {
+  max-height: 0;
+  padding-left: 13px;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.25s ease,
+    padding 0.25s ease;
+}
+
+.dd-mobile-submenu.show {
+  max-height: 400px;
+  padding-bottom: 10px;
+  opacity: 1;
+}
+
+.dd-mobile-submenu a {
+  min-height: 44px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 6px;
+  color: #626c62;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 550;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.dd-mobile-submenu a:hover {
+  color: #315d26;
+  background: var(--dd-green-light);
+}
+
+/* ========================================
+   MOBILE ACTIONS
+======================================== */
+
+.dd-mobile-actions {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.dd-mobile-enquire {
+  width: 100%;
+  min-height: 49px;
+}
+
+.dd-mobile-contact {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dd-mobile-contact a {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--dd-border);
+  border-radius: 7px;
+  background: #f8fbf6;
+  color: #315d26;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dd-mobile-contact a:hover {
+  background: var(--dd-green-light);
+  border-color: var(--dd-green);
+}
+
+/* ========================================
+   LAPTOP RESPONSIVE
+======================================== */
+
+@media (max-width: 1450px) {
+  .dd-main-inner {
+    width: 97%;
+    gap: 12px;
+  }
+
+  .dd-brand-logo {
+    width: 125px;
+    flex-basis: 125px;
+  }
+
+  .dd-desktop-nav {
+    gap: 2px;
+  }
+
+  .dd-nav-link {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+
+  .dd-brand-text strong {
+    font-size: 15px;
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1050px) {
+  .dd-desktop-nav,
+  .dd-main-inner > .dd-enquire-btn {
+    display: none;
+  }
+
+  .dd-main-inner {
+    min-height: 82px;
+    width: 94%;
+  }
+
+  .dd-brand-logo {
+    width: 120px;
+    height: 70px;
+    flex-basis: 120px;
+  }
+
+  .dd-brand-text strong {
+    font-size: 16px;
+  }
+
+  .dd-mobile-toggle {
+    display: flex;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .dd-topbar-inner {
+    width: 92%;
+    min-height: 33px;
+  }
+
+  .dd-topbar-message {
+    font-size: 10px;
+  }
+
+  .dd-topbar-links {
+    gap: 12px;
+  }
+
+  .dd-topbar-links a {
+    font-size: 10px;
+  }
+
+  .dd-topbar-links a:first-child span {
+    display: none;
+  }
+
+  .dd-main-inner {
+    width: 92%;
+    min-height: 75px;
+    gap: 8px;
+  }
+
+  .dd-brand {
+    gap: 7px;
+  }
+
+  .dd-brand-logo {
+    width: 100px;
+    height: 62px;
+    flex-basis: 100px;
+  }
+
+  .dd-brand-text {
+    gap: 4px;
+  }
+
+  .dd-brand-text strong {
+    font-size: 12px;
+  }
+
+  .dd-brand-text span {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .dd-mobile-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .dd-mobile-panel {
+    width: min(450px, 92%);
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .dd-mobile-panel-heading {
+    margin-right: -18px;
+    margin-left: -18px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .dd-mobile-panel-heading .dd-brand-logo {
+    width: 90px;
+    height: 60px;
+    flex-basis: 90px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+  .dd-topbar-message {
+    font-size: 9px;
+  }
+
+  .dd-topbar-links {
+    gap: 8px;
+  }
+
+  .dd-main-inner {
+    min-height: 70px;
+  }
+
+  .dd-brand-logo {
+    width: 82px;
+    height: 55px;
+    flex-basis: 82px;
+  }
+
+  .dd-brand-text strong {
+    font-size: 11px;
+  }
+
+  .dd-brand-text span {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .dd-mobile-toggle {
+    width: 39px;
+    height: 39px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-header *,
+  .dd-header *::before,
+  .dd-header *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,184 @@
+
+/* =====================================
+   DDPS SECTION TITLE
+   Maroon / Gold Premium Design
+===================================== */
+
+.section-title {
+  width: 100%;
+  max-width: 850px;
+  margin-bottom: 38px;
+  position: relative;
+}
+
+/* CENTER ALIGNMENT */
+
+.section-title.center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* EYEBROW */
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+
+  color: #850e31;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+/* EYEBROW LINE */
+
+.section-eyebrow-line {
+  display: inline-block;
+  width: 32px;
+  height: 2px;
+  background: #c6a15b;
+  border-radius: 5px;
+}
+
+/* HEADING */
+
+.section-title h2 {
+  margin: 0;
+  color: #321522;
+  font-size: clamp(29px, 3.5vw, 43px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  text-transform: capitalize;
+}
+
+/* HEADING UNDERLINE */
+
+.section-title-underline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 75px;
+  height: 4px;
+  margin-top: 18px;
+  margin-bottom: 18px;
+  background: #eadcc4;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.section-title-underline span {
+  display: block;
+  width: 35px;
+  height: 4px;
+  border-radius: 10px;
+  background: #850e31;
+}
+
+/* DESCRIPTION */
+
+.section-title p {
+  max-width: 720px;
+  margin: 0;
+  color: #746b6e;
+  font-size: 15px;
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+/* CENTER DESCRIPTION */
+
+.section-title.center .section-title-underline {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-title.center p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 991px) {
+  .section-title {
+    margin-bottom: 30px;
+  }
+
+  .section-title h2 {
+    font-size: 35px;
+  }
+
+  .section-title p {
+    font-size: 14px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .section-title {
+    margin-bottom: 26px;
+  }
+
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .section-eyebrow-line {
+    width: 23px;
+  }
+
+  .section-title h2 {
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  .section-title-underline {
+    width: 60px;
+    margin-top: 14px;
+    margin-bottom: 14px;
+  }
+
+  .section-title-underline span {
+    width: 28px;
+  }
+
+  .section-title p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .section-title h2 {
+    font-size: 25px;
+  }
+
+  .section-title p {
+    font-size: 11px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .section-title * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

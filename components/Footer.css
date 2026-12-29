@@ -1,0 +1,598 @@
+
+/* =========================================
+   DDPS FOOTER - PREMIUM WHITE DESIGN
+========================================= */
+
+.ddps-footer {
+  --footer-green: #a8d98b;
+  --footer-primary: #477a35;
+  --footer-dark: #102019;
+  --footer-text: #526057;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--footer-dark);
+}
+
+/* MAIN FOOTER */
+
+.ddps-footer-main {
+  position: relative;
+  padding: 65px 0 60px;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(168, 217, 139, .12),
+      transparent 32%
+    ),
+    #ffffff;
+}
+
+.ddps-footer-container {
+  width: min(1380px, 92%);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1fr 1.15fr;
+  gap: 45px;
+  align-items: start;
+}
+
+/* =========================================
+   BRAND AND LOGO
+========================================= */
+
+.ddps-footer-about {
+  min-width: 0;
+}
+
+.ddps-footer-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+
+  max-width: 100%;
+
+  text-decoration: none;
+  color: var(--footer-dark);
+}
+
+/* LOGO BOX */
+
+.ddps-footer-logo-wrap {
+  position: relative;
+
+  width: 270px;
+  max-width: 100%;
+  height: 110px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  flex-shrink: 0;
+  overflow: hidden;
+
+  padding: 8px 12px;
+
+  background: linear-gradient(
+    145deg,
+    #f5faef,
+    #e9f4e2
+  );
+
+  border: 1px solid #d8e9ce;
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 22px rgba(53, 99, 42, .10),
+    inset 0 1px 0 rgba(255,255,255,.9);
+
+  transition: .3s ease;
+}
+
+/* IMPORTANT: NO ZOOM / NO CROPPING */
+
+.ddps-footer-logo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  transform: none;
+  transition: .3s ease;
+}
+
+.ddps-footer-brand:hover .ddps-footer-logo-wrap {
+  transform: translateY(-3px);
+
+  border-color: var(--footer-green);
+
+  box-shadow:
+    0 12px 25px rgba(53, 99, 42, .16);
+}
+
+/* BRAND TEXT */
+
+.ddps-footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ddps-footer-brand-text strong {
+  color: #17291b;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: .4px;
+  line-height: 1.3;
+}
+
+.ddps-footer-brand-text small {
+  color: var(--footer-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+/* =========================================
+   ABOUT DESCRIPTION
+========================================= */
+
+.ddps-footer-description {
+  max-width: 420px;
+  margin: 22px 0;
+
+  color: #59665d;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.95;
+}
+
+/* =========================================
+   SOCIAL ICONS
+========================================= */
+
+.ddps-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ddps-footer-socials a {
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  color: #263b2b;
+  background: #f3f7f1;
+
+  border: 1px solid #e1e9df;
+  border-radius: 50%;
+
+  text-decoration: none;
+
+  transition: .3s ease;
+}
+
+.ddps-footer-socials a:hover {
+  color: #ffffff;
+  background: var(--footer-primary);
+  border-color: var(--footer-primary);
+
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   FOOTER COLUMNS
+========================================= */
+
+.ddps-footer-column,
+.ddps-footer-contact {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ddps-footer-column h3,
+.ddps-footer-contact h3 {
+  margin: 3px 0 13px;
+
+  color: #15251a;
+
+  font-size: 21px;
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.ddps-footer-heading-line {
+  display: block;
+
+  width: 45px;
+  height: 3px;
+
+  margin-bottom: 25px;
+
+  border-radius: 5px;
+  background: #76a95c;
+}
+
+/* =========================================
+   FOOTER NAVIGATION LINKS
+========================================= */
+
+.ddps-footer-column > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 17px;
+
+  color: #46554a;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition: .3s ease;
+}
+
+.ddps-footer-column > a svg {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+
+  color: var(--footer-primary);
+
+  opacity: 0;
+  transform: translateX(-5px);
+
+  transition: .3s ease;
+}
+
+.ddps-footer-column > a:hover {
+  color: var(--footer-primary);
+  transform: translateX(5px);
+}
+
+.ddps-footer-column > a:hover svg {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* =========================================
+   CONTACT DETAILS
+========================================= */
+
+.ddps-footer-contact-item {
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  margin-bottom: 19px;
+
+  color: #46554a;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+
+  text-decoration: none;
+
+  transition: .3s ease;
+}
+
+.ddps-footer-contact-item:hover {
+  color: var(--footer-primary);
+}
+
+.ddps-footer-contact-icon {
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--footer-primary);
+
+  background: #f0f6ec;
+  border: 1px solid #dfebd8;
+  border-radius: 10px;
+}
+
+.ddps-footer-contact-item > span:last-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.ddps-footer-contact-item small {
+  margin-bottom: 4px;
+
+  color: var(--footer-primary);
+
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+}
+
+/* =========================================
+   WHATSAPP BUTTON
+========================================= */
+
+.ddps-footer-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 5px;
+  padding: 14px 17px;
+
+  border: 1px solid var(--footer-primary);
+  border-radius: 6px;
+
+  background: var(--footer-primary);
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  text-decoration: none;
+
+  transition: .3s ease;
+}
+
+.ddps-footer-whatsapp:hover {
+  background: #ffffff;
+  color: var(--footer-primary);
+
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   COPYRIGHT BAR
+========================================= */
+
+.ddps-footer-bottom {
+  border-top: 1px solid #e5eae3;
+  background: #f6f8f5;
+}
+
+.ddps-footer-bottom-inner {
+  width: min(1380px, 92%);
+  min-height: 70px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ddps-footer-bottom-inner p {
+  margin: 0;
+
+  color: #58655b;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.ddps-footer-tagline {
+  font-weight: 700 !important;
+  letter-spacing: .5px;
+}
+
+.ddps-footer-tagline span {
+  padding: 0 5px;
+  color: var(--footer-primary);
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .ddps-footer-container {
+    grid-template-columns: 1.2fr 1fr 1fr 1.1fr;
+    gap: 28px;
+  }
+
+  .ddps-footer-logo-wrap {
+    width: 245px;
+    height: 100px;
+  }
+
+  .ddps-footer-column > a {
+    font-size: 14px;
+  }
+
+  .ddps-footer-description {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .ddps-footer-main {
+    padding: 55px 0 45px;
+  }
+
+  .ddps-footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 45px 50px;
+  }
+
+  .ddps-footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .ddps-footer-logo-wrap {
+    width: 280px;
+    height: 110px;
+  }
+
+  .ddps-footer-description {
+    max-width: 520px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .ddps-footer-main {
+    padding: 45px 0 35px;
+  }
+
+  .ddps-footer-container {
+    width: 90%;
+
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 18px;
+  }
+
+  .ddps-footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .ddps-footer-brand {
+    gap: 12px;
+  }
+
+  .ddps-footer-logo-wrap {
+    width: 250px;
+    max-width: 100%;
+    height: 100px;
+
+    border-radius: 11px;
+  }
+
+  .ddps-footer-logo {
+    transform: none;
+  }
+
+  .ddps-footer-brand-text strong {
+    font-size: 17px;
+  }
+
+  .ddps-footer-description {
+    max-width: 100%;
+    margin: 18px 0;
+
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .ddps-footer-socials a {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ddps-footer-column h3,
+  .ddps-footer-contact h3 {
+    font-size: 17px;
+  }
+
+  .ddps-footer-heading-line {
+    margin-bottom: 18px;
+  }
+
+  .ddps-footer-column > a {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+  }
+
+  .ddps-footer-contact {
+    grid-column: 1 / -1;
+  }
+
+  .ddps-footer-contact-item {
+    font-size: 13px;
+  }
+
+  .ddps-footer-whatsapp {
+    font-size: 13px;
+    padding: 13px 15px;
+  }
+
+  .ddps-footer-bottom-inner {
+    width: 90%;
+    min-height: auto;
+
+    padding: 18px 0;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .ddps-footer-bottom-inner p {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .ddps-footer-container {
+    gap: 30px 13px;
+  }
+
+  .ddps-footer-logo-wrap {
+    width: 225px;
+    height: 90px;
+  }
+
+  .ddps-footer-column > a {
+    font-size: 11px;
+  }
+
+  .ddps-footer-column h3,
+  .ddps-footer-contact h3 {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ddps-footer *,
+  .ddps-footer *::before,
+  .ddps-footer *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

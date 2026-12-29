@@ -1,0 +1,92 @@
+
+.ddps-floating-contact {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.ddps-float-btn {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ddps-float-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* CALL BUTTON */
+
+.ddps-call-btn {
+  background: #477653;
+}
+
+/* WHATSAPP BUTTON */
+
+.ddps-whatsapp-btn {
+  background: #25d366;
+}
+
+/* TOOLTIP */
+
+.ddps-float-tooltip {
+  position: absolute;
+  right: 67px;
+  padding: 8px 13px;
+  border-radius: 6px;
+  background: #17251c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: all 0.25s ease;
+}
+
+.ddps-float-btn:hover .ddps-float-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .ddps-floating-contact {
+    right: 12px;
+    top: auto;
+    bottom: 22px;
+    transform: none;
+    gap: 11px;
+  }
+
+  .ddps-float-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ddps-float-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .ddps-float-tooltip {
+    display: none;
+  }
+}

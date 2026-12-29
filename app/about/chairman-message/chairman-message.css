@@ -1,0 +1,821 @@
+
+/* =========================================
+   CHAIRMAN MESSAGE PAGE
+========================================= */
+
+.chairman-page {
+  --chairman-green: #287b45;
+  --chairman-dark: #153b29;
+  --chairman-light: #f2f8f1;
+  --chairman-text: #59665e;
+  --chairman-border: #e2ebe2;
+
+  width: 100%;
+  overflow: hidden;
+  color: #202b23;
+  background: #fff;
+  font-family: inherit;
+}
+
+.chairman-page *,
+.chairman-page *::before,
+.chairman-page *::after {
+  box-sizing: border-box;
+}
+
+.chairman-page .container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.chairman-page .section-pad {
+  padding: 100px 0;
+}
+
+/* HERO */
+
+.chairman-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 440px;
+  padding: 85px 8%;
+  overflow: hidden;
+  background: #153b29;
+}
+
+.chairman-hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.chairman-campus-image {
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.chairman-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 35, 22, .91) 0%,
+    rgba(10, 48, 28, .76) 48%,
+    rgba(10, 35, 20, .30) 100%
+  );
+}
+
+.chairman-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.chairman-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+  color: #e4f0e5;
+  font-size: 13px;
+}
+
+.chairman-breadcrumb a {
+  color: #fff;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.chairman-breadcrumb a:hover {
+  color: #b8e7b4;
+}
+
+.chairman-breadcrumb span {
+  color: #c7d9ca;
+}
+
+.chairman-hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #c4efbd;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.chairman-hero h1 {
+  max-width: 850px;
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: clamp(38px, 5.5vw, 66px);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+}
+
+.chairman-hero-content > p {
+  max-width: 650px;
+  margin: 0;
+  color: #e9f1e9;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.chairman-hero-line {
+  width: 75px;
+  height: 4px;
+  margin-top: 30px;
+  background: #8ac56d;
+  border-radius: 10px;
+}
+
+/* INTRODUCTION */
+
+.chairman-intro {
+  background: #fff;
+}
+
+.chairman-intro-grid {
+  display: grid;
+  grid-template-columns: 430px minmax(0, 1fr);
+  align-items: center;
+  gap: 85px;
+}
+
+/* PHOTO */
+
+.chairman-visual {
+  position: relative;
+  z-index: 1;
+  padding: 0 15px 18px 0;
+}
+
+.chairman-photo-frame {
+  position: relative;
+  z-index: 2;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--chairman-border);
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(20, 60, 35, .10);
+}
+
+.chairman-photo-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #eaf2e9;
+  border-radius: 7px;
+}
+
+.chairman-real-image {
+  object-fit: cover;
+  object-position: center top;
+  transition: transform .6s ease;
+}
+
+.chairman-photo-frame:hover .chairman-real-image {
+  transform: scale(1.04);
+}
+
+.chairman-photo-caption {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 10px 8px;
+  color: var(--chairman-dark);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.chairman-caption-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  background: var(--chairman-green);
+  border-radius: 50%;
+}
+
+.chairman-visual-decoration {
+  position: absolute;
+  z-index: 0;
+  border-radius: 10px;
+}
+
+.chairman-decoration-one {
+  top: -18px;
+  left: -18px;
+  width: 125px;
+  height: 125px;
+  background: #e7f2e5;
+}
+
+.chairman-decoration-two {
+  right: 0;
+  bottom: 0;
+  width: 150px;
+  height: 150px;
+  background: #dcebd9;
+}
+
+/* INTRO TEXT */
+
+.chairman-intro-content {
+  min-width: 0;
+}
+
+.chairman-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+  color: var(--chairman-green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.chairman-eyebrow > span {
+  display: inline-block;
+  width: 30px;
+  height: 3px;
+  background: var(--chairman-green);
+  border-radius: 5px;
+}
+
+.chairman-intro-content h2 {
+  margin: 0 0 24px;
+  color: var(--chairman-dark);
+  font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+
+.chairman-intro-content h2 em,
+.chairman-message-card h2 em,
+.chairman-section-heading h2 em,
+.chairman-cta-content h2 em {
+  color: var(--chairman-green);
+  font-style: normal;
+}
+
+.chairman-intro-content > p {
+  margin: 0 0 19px;
+  color: var(--chairman-text);
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+/* SIGNATURE */
+
+.chairman-signature {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 34px;
+  padding-top: 25px;
+  border-top: 1px solid var(--chairman-border);
+}
+
+.chairman-signature-line {
+  width: 5px;
+  height: 54px;
+  background: var(--chairman-green);
+  border-radius: 5px;
+}
+
+.chairman-signature div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chairman-signature strong {
+  color: var(--chairman-dark);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.chairman-signature small {
+  color: var(--chairman-text);
+  font-size: 13px;
+}
+
+/* MESSAGE SECTION */
+
+.chairman-message-section {
+  padding: 90px 0;
+  background: #f3f8f2;
+}
+
+.chairman-message-card {
+  position: relative;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 65px 75px;
+  background: #fff;
+  border: 1px solid var(--chairman-border);
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(20, 60, 35, .05);
+}
+
+.chairman-message-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 25px;
+  color: #fff;
+  background: var(--chairman-green);
+  border-radius: 50%;
+}
+
+.chairman-message-card > .chairman-eyebrow {
+  margin-bottom: 15px;
+}
+
+.chairman-message-card h2 {
+  margin: 0 0 30px;
+  color: var(--chairman-dark);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.chairman-message-text p {
+  margin: 0 0 20px;
+  color: var(--chairman-text);
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+.chairman-message-text .chairman-greeting {
+  color: var(--chairman-dark);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.chairman-message-text .chairman-closing {
+  margin-top: 28px;
+  padding: 23px 25px;
+  color: var(--chairman-dark);
+  background: var(--chairman-light);
+  border-left: 4px solid var(--chairman-green);
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.chairman-message-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+  padding-top: 27px;
+  border-top: 1px solid var(--chairman-border);
+}
+
+.chairman-message-footer > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.chairman-message-footer strong {
+  color: var(--chairman-text);
+  font-size: 14px;
+}
+
+.chairman-message-footer span {
+  color: var(--chairman-dark);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.chairman-message-footer small {
+  color: var(--chairman-text);
+  font-size: 13px;
+}
+
+.chairman-footer-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  color: var(--chairman-green);
+  background: var(--chairman-light);
+  border-radius: 50%;
+}
+
+/* COMMITMENTS */
+
+.chairman-commitments {
+  background: #fff;
+}
+
+.chairman-section-heading {
+  max-width: 730px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.chairman-section-heading .chairman-eyebrow {
+  justify-content: center;
+}
+
+.chairman-section-heading h2 {
+  margin: 0 0 16px;
+  color: var(--chairman-dark);
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.chairman-section-heading p {
+  margin: 0;
+  color: var(--chairman-text);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.chairman-commitment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.chairman-commitment-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  padding: 28px 24px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--chairman-border);
+  border-radius: 10px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.chairman-commitment-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(20, 65, 36, .09);
+}
+
+.chairman-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.chairman-card-number {
+  color: #a4b5a5;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.chairman-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  color: var(--chairman-green);
+  background: #eaf5e8;
+  border-radius: 10px;
+}
+
+.chairman-commitment-card h3 {
+  margin: 0 0 13px;
+  color: var(--chairman-dark);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.chairman-commitment-card p {
+  margin: 0;
+  color: var(--chairman-text);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.chairman-card-line {
+  width: 40px;
+  height: 3px;
+  margin-top: auto;
+  padding-top: 0;
+  background: var(--chairman-green);
+  border-radius: 5px;
+  transform-origin: left;
+  transition: width .3s ease;
+}
+
+.chairman-commitment-card:hover .chairman-card-line {
+  width: 75px;
+}
+
+/* CTA */
+
+.chairman-cta-section {
+  padding: 30px 0 90px;
+}
+
+.chairman-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 65px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #103d2b, #287b45);
+  border-radius: 12px;
+}
+
+.chairman-cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.chairman-cta-eyebrow {
+  display: block;
+  margin-bottom: 17px;
+  color: #c4efbd;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.chairman-cta-content h2 {
+  margin: 0 0 17px;
+  color: #fff;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.chairman-cta-content h2 em {
+  color: #c4efbd;
+}
+
+.chairman-cta-content p {
+  max-width: 600px;
+  margin: 0;
+  color: #e3eee4;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.chairman-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.chairman-cta-primary,
+.chairman-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 21px;
+  border: 1px solid #fff;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all .3s ease;
+}
+
+.chairman-cta-primary {
+  color: var(--chairman-dark);
+  background: #fff;
+}
+
+.chairman-cta-primary:hover {
+  color: #fff;
+  background: transparent;
+}
+
+.chairman-cta-secondary {
+  color: #fff;
+  background: transparent;
+}
+
+.chairman-cta-secondary:hover {
+  color: var(--chairman-dark);
+  background: #fff;
+}
+
+.chairman-cta-decoration {
+  position: absolute;
+  top: 50%;
+  right: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 170px;
+  color: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .17);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+/* BACK LINK */
+
+.chairman-back {
+  padding-top: 0;
+  padding-bottom: 35px;
+}
+
+.chairman-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--chairman-green);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap .3s ease;
+}
+
+.chairman-back a:hover {
+  gap: 14px;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .chairman-intro-grid {
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 50px;
+  }
+
+  .chairman-commitment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chairman-cta {
+    padding: 50px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .chairman-page .container {
+    width: calc(100% - 36px);
+  }
+
+  .chairman-page .section-pad {
+    padding: 65px 0;
+  }
+
+  .chairman-hero {
+    min-height: 360px;
+    padding: 65px 25px;
+  }
+
+  .chairman-hero-overlay {
+    background: rgba(8, 35, 22, .77);
+  }
+
+  .chairman-breadcrumb {
+    gap: 8px;
+    margin-bottom: 28px;
+    font-size: 11px;
+  }
+
+  .chairman-hero h1 {
+    font-size: clamp(35px, 9vw, 48px);
+  }
+
+  .chairman-hero-content > p {
+    font-size: 15px;
+  }
+
+  .chairman-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .chairman-visual {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+
+  .chairman-photo-image {
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .chairman-intro-content h2 {
+    font-size: 31px;
+  }
+
+  .chairman-intro-content > p {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .chairman-message-section {
+    padding: 65px 0;
+  }
+
+  .chairman-message-card {
+    padding: 35px 25px;
+  }
+
+  .chairman-message-card h2 {
+    font-size: 30px;
+  }
+
+  .chairman-message-text p {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .chairman-commitment-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .chairman-commitment-card {
+    min-height: 240px;
+  }
+
+  .chairman-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .chairman-cta-section {
+    padding: 10px 0 65px;
+  }
+
+  .chairman-cta {
+    padding: 35px 25px;
+  }
+
+  .chairman-cta-content h2 {
+    font-size: 30px;
+  }
+
+  .chairman-cta-decoration {
+    right: -65px;
+    opacity: .5;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+  .chairman-hero {
+    min-height: 330px;
+    padding: 55px 20px;
+  }
+
+  .chairman-hero h1 {
+    font-size: 34px;
+  }
+
+  .chairman-intro-content h2 {
+    font-size: 27px;
+  }
+
+  .chairman-message-card {
+    padding: 30px 20px;
+  }
+
+  .chairman-message-card h2 {
+    font-size: 27px;
+  }
+
+  .chairman-message-text p {
+    font-size: 14px;
+  }
+
+  .chairman-cta-content h2 {
+    font-size: 27px;
+  }
+
+  .chairman-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chairman-cta-primary,
+  .chairman-cta-secondary {
+    width: 100%;
+  }
+}
