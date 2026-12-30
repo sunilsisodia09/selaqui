@@ -1,212 +1,173 @@
-
-:root {
-  --dd-green: #a8d98b;
-  --dd-green-dark: #5c963d;
-  --dd-green-light: #eff8e9;
-  --dd-black: #151a16;
-  --dd-text: #333b35;
-  --dd-muted: #747d75;
-  --dd-white: #ffffff;
-  --dd-border: #e7eee3;
-}
-
-/* ========================================
-   MAIN HEADER
-======================================== */
+/* =====================================
+   D.D. PUBLIC SCHOOL HEADER
+===================================== */
 
 .dd-header {
-  position: fixed;
+  --dd-green: #08743b;
+  --dd-dark: #173b25;
+  --dd-accent: #bfd52f;
+  --dd-light: #f1f6e7;
+  --dd-white: #ffffff;
+  --dd-border: #dfe8d9;
+  --dd-text: #173b25;
+
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 9999;
+
   width: 100%;
   background: var(--dd-white);
-  box-shadow: 0 5px 24px rgba(24, 43, 24, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.09);
+
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-/* ========================================
+.dd-header,
+.dd-header * {
+  box-sizing: border-box;
+}
+
+.dd-header a {
+  text-decoration: none;
+}
+
+.dd-header button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.dd-header a:focus-visible,
+.dd-header button:focus-visible {
+  outline: 3px solid var(--dd-green);
+  outline-offset: 3px;
+}
+
+/* =====================================
    TOP BAR
-======================================== */
+===================================== */
 
 .dd-topbar {
-  position: relative;
-  z-index: 2;
-  background: #17231b;
-  color: #ffffff;
+  background: var(--dd-dark);
+  color: white;
 }
 
 .dd-topbar-inner {
-  width: min(1500px, 94%);
-  min-height: 36px;
+  max-width: 1800px;
   margin: 0 auto;
+  min-height: 38px;
+  padding: 7px 3%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 15px;
 }
 
 .dd-topbar-message {
   margin: 0;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 0.4px;
 }
 
 .dd-topbar-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .dd-topbar-links a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 12px;
+
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+
   transition: color 0.25s ease;
 }
 
-.dd-topbar-links a:hover {
-  color: var(--dd-green);
+.dd-topbar-links svg {
+  color: var(--dd-accent);
+  flex-shrink: 0;
 }
 
-/* ========================================
-   MAIN NAVIGATION BAR
-======================================== */
+.dd-topbar-links a:hover {
+  color: var(--dd-accent);
+}
+
+/* =====================================
+   MAIN HEADER
+===================================== */
 
 .dd-main-header {
-  position: relative;
-  z-index: 3;
   width: 100%;
-  background: #ffffff;
-  border-bottom: 1px solid var(--dd-border);
+  background: white;
+  border-bottom: 3px solid var(--dd-accent);
 }
 
 .dd-main-inner {
-  width: min(1500px, 96%);
-  min-height: 90px;
+  width: 100%;
+  max-width: 1800px;
+  min-height: 96px;
   margin: 0 auto;
+  padding: 10px 2.5%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
-/* ========================================
-   SCHOOL LOGO AND BRAND
-======================================== */
+/* =====================================
+   ORIGINAL HORIZONTAL LOGO
+===================================== */
 
 .dd-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   flex-shrink: 0;
-  color: var(--dd-black);
-  text-decoration: none;
-}
 
-/* Larger desktop logo */
-.dd-brand-logo {
-  width: 145px;
-  height: 82px;
-  flex: 0 0 145px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  overflow: visible;
+  width: clamp(230px, 23vw, 360px);
+
+  padding: 0;
+  margin: 0;
+
   background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-/* SCHOOL LOGO - BIGGER DISPLAY */
-.dd-brand-logo {
-  width: 160px !important;
-  height: 90px !important;
-  flex: 0 0 160px !important;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  overflow: visible !important;
-  background: transparent;
-}
-
-.dd-brand-logo img {
+.dd-brand .dd-logo-image {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none;
+
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+
   object-fit: contain;
-  object-position: left center;
-  transform: scale(1.65);
-  transform-origin: left center;
+  border: none;
+  border-radius: 0;
+
+  transition: transform 0.3s ease;
 }
 
-/* Tablet */
-@media (max-width: 1050px) {
-  .dd-brand-logo {
-    width: 145px !important;
-    height: 90px !important;
-    flex-basis: 135px !important;
-  }
+.dd-brand:hover .dd-logo-image {
+  transform: scale(1.025);
 }
 
-/* Mobile */
-@media (max-width: 600px) {
-  .dd-brand-logo {
-    width: 110px !important;
-    height: 70px !important;
-    flex-basis: 110px !important;
-  }
-
-  .dd-brand-logo img {
-    transform: scale(1.2);
-  }
-}
-
-/* Mobile menu logo */
-.dd-mobile-panel-heading .dd-brand-logo {
-  width: 110px !important;
-  height: 70px !important;
-  flex-basis: 110px !important;
-}
-
-
-.dd-brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.dd-brand-text strong {
-  color: #17231b;
-  font-size: 17px;
-  line-height: 1.15;
-  font-weight: 850;
-  letter-spacing: -0.35px;
-  white-space: nowrap;
-}
-
-.dd-brand-text span {
-  color: var(--dd-green-dark);
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 1.35px;
-  white-space: nowrap;
-}
-
-/* ========================================
+/* =====================================
    DESKTOP NAVIGATION
-======================================== */
+===================================== */
 
 .dd-desktop-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  flex: 1;
-  min-width: 0;
+  gap: 2px;
 }
 
 .dd-nav-item {
@@ -214,197 +175,255 @@
 }
 
 .dd-nav-link {
-  min-height: 50px;
-  padding: 0 10px;
+  position: relative;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  border: 0;
-  border-radius: 7px;
+  gap: 5px;
+
+  padding: 14px 9px;
+
   background: transparent;
-  color: #242b25;
-  text-decoration: none;
+  border: none;
+  border-radius: 7px;
+
+  color: var(--dd-text);
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
   white-space: nowrap;
-  cursor: pointer;
+
   transition:
-    color 0.25s ease,
-    background 0.25s ease;
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .dd-nav-link:hover,
 .dd-nav-link.active {
-  color: #315d26;
-  background: var(--dd-green-light);
+  color: var(--dd-green);
+  background: var(--dd-light);
 }
 
-.dd-nav-link svg {
-  width: 16px;
-  height: 16px;
+/* Animated underline */
+
+.dd-nav-link::after {
+  content: "";
+
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+
+  height: 3px;
+  border-radius: 5px;
+  background: var(--dd-accent);
+
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.dd-nav-link:hover::after,
+.dd-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.dd-nav-link svg,
+.dd-mobile-nav-link svg {
   flex-shrink: 0;
   transition: transform 0.25s ease;
 }
 
-.dd-nav-link svg.rotate,
-.dd-mobile-nav-link svg.rotate {
+.dd-header .rotate {
   transform: rotate(180deg);
 }
 
-/* ========================================
+/* =====================================
    DESKTOP DROPDOWN
-======================================== */
+===================================== */
 
 .dd-dropdown-menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   left: 0;
-  z-index: 10010;
-  width: 270px;
-  padding: 10px;
+  z-index: 100;
+
+  width: 250px;
+  padding: 8px;
+
+  background: white;
   border: 1px solid var(--dd-border);
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 15px 40px rgba(24, 43, 24, 0.14);
+  border-top: 4px solid var(--dd-accent);
+  border-radius: 0 0 12px 12px;
+
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
+  pointer-events: none;
+
+  transform: translateY(5px);
+
   transition:
     opacity 0.2s ease,
-    visibility 0.2s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    visibility 0.2s ease;
 }
 
-.dd-nav-item:hover .dd-dropdown-menu,
-.dd-dropdown-menu.show {
+/* Open on hover and click */
+
+.dd-dropdown-menu.show,
+.dd-nav-item:hover > .dd-dropdown-menu {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
 }
 
 .dd-dropdown-menu a {
-  min-height: 45px;
-  padding: 11px 13px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+
+  padding: 13px 12px;
   border-radius: 7px;
-  color: #343c35;
-  text-decoration: none;
+
+  color: var(--dd-text);
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 700;
+  line-height: 1.4;
+
   transition:
-    color 0.2s ease,
-    background 0.2s ease;
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .dd-dropdown-menu a:hover {
-  color: #315d26;
-  background: var(--dd-green-light);
+  background: var(--dd-light);
+  color: var(--dd-green);
 }
 
 .dd-dropdown-menu a svg {
+  color: var(--dd-green);
   flex-shrink: 0;
-  color: var(--dd-green-dark);
 }
 
-/* ========================================
-   ENQUIRE BUTTON
-======================================== */
+/* Keep dropdowns inside the screen */
+
+.dd-nav-item:nth-last-child(-n + 2) .dd-dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+/* =====================================
+   ENQUIRY BUTTON
+===================================== */
 
 .dd-enquire-btn {
-  min-height: 49px;
-  padding: 0 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   flex-shrink: 0;
-  border: 1px solid #79b85a;
+
+  padding: 14px 18px;
+
+  background: var(--dd-accent);
+  border: 2px solid var(--dd-accent);
   border-radius: 8px;
-  background: #83bd63;
-  color: #13220f;
-  text-decoration: none;
+
+  color: var(--dd-dark);
   font-size: 14px;
-  font-weight: 750;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  font-weight: 800;
+  white-space: nowrap;
+
+  transition: all 0.25s ease;
 }
 
 .dd-enquire-btn:hover {
-  color: #ffffff;
-  background: #315d26;
-  border-color: #315d26;
+  background: var(--dd-green);
+  border-color: var(--dd-green);
+  color: white;
+
   transform: translateY(-2px);
-  box-shadow: 0 7px 18px rgba(49, 93, 38, 0.2);
+  box-shadow: 0 6px 18px rgba(8, 116, 59, 0.2);
 }
 
-/* ========================================
+/* =====================================
    MOBILE MENU BUTTON
-======================================== */
+===================================== */
 
-.dd-mobile-toggle {
-  width: 46px;
-  height: 46px;
+.dd-mobile-toggle,
+.dd-mobile-close {
   display: none;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--dd-border);
-  border-radius: 8px;
-  background: var(--dd-green-light);
-  color: #243522;
-  cursor: pointer;
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  background: var(--dd-accent);
+  border: none;
+  border-radius: 9px;
+
+  color: var(--dd-dark);
 }
 
-/* ========================================
+/* =====================================
    MOBILE BACKDROP
-======================================== */
+===================================== */
 
 .dd-mobile-backdrop {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: rgba(10, 19, 12, 0.58);
+
+  background: rgba(0, 0, 0, 0.6);
+
   opacity: 0;
   visibility: hidden;
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
 }
 
 .dd-mobile-backdrop.show {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 
-/* ========================================
-   MOBILE PANEL
-======================================== */
+/* =====================================
+   MOBILE SIDE PANEL
+===================================== */
 
 .dd-mobile-panel {
   position: fixed;
   top: 0;
   right: 0;
+  bottom: 0;
   z-index: 10001;
-  width: min(450px, 92%);
+
+  width: min(390px, 92vw);
   height: 100dvh;
-  max-height: 100dvh;
-  padding: 0 22px 25px;
+  padding: 18px;
+
   display: flex;
   flex-direction: column;
+
+  background: white;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #ffffff;
-  box-shadow: -15px 0 45px rgba(0, 0, 0, 0.14);
-  transform: translateX(105%);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  transform: translateX(100%);
   visibility: hidden;
+
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s ease;
 }
 
 .dd-mobile-panel.open {
@@ -412,145 +431,104 @@
   visibility: visible;
 }
 
-/* Mobile panel heading */
-
 .dd-mobile-panel-heading {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  min-height: 88px;
-  margin: 0 -22px;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: #ffffff;
-  border-bottom: 1px solid var(--dd-border);
-}
-
-.dd-mobile-panel-heading .dd-brand-logo {
-  width: 100px;
-  height: 65px;
-  flex: 0 0 100px;
-}
-
-.dd-mobile-panel-heading .dd-brand-text strong {
-  font-size: 14px;
-}
-
-.dd-mobile-panel-heading .dd-brand-text span {
-  font-size: 9px;
-}
-
-/* Close button */
-
-.dd-mobile-close {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 8px;
-  background: var(--dd-green-light);
-  color: #243522;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.dd-mobile-close:hover {
-  color: #ffffff;
-  background: #315d26;
-}
-
-/* ========================================
-   MOBILE NAVIGATION
-======================================== */
-
-.dd-mobile-nav {
-  padding: 14px 0;
-}
-
-.dd-mobile-nav-item {
-  border-bottom: 1px solid #edf1eb;
-}
-
-.dd-mobile-nav-link {
-  width: 100%;
-  min-height: 58px;
-  padding: 10px 5px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border: 0;
-  background: transparent;
-  color: #202920;
-  text-align: left;
-  text-decoration: none;
-  font-family: inherit;
-  font-size: 17px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 0.2s ease;
+
+  padding-bottom: 16px;
+  border-bottom: 3px solid var(--dd-accent);
 }
 
-.dd-mobile-nav-link:hover {
-  color: var(--dd-green-dark);
+.dd-mobile-panel-heading .dd-brand {
+  width: min(245px, calc(100% - 52px));
+  flex-shrink: 1;
 }
 
-.dd-mobile-nav-link svg {
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
+.dd-mobile-close {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
 }
 
-/* Mobile submenu */
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
 
-.dd-mobile-submenu {
-  max-height: 0;
-  padding-left: 13px;
-  overflow: hidden;
-  opacity: 0;
-  transition:
-    max-height 0.3s ease,
-    opacity 0.25s ease,
-    padding 0.25s ease;
+.dd-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
 }
 
-.dd-mobile-submenu.show {
-  max-height: 400px;
-  padding-bottom: 10px;
-  opacity: 1;
+.dd-mobile-nav-item {
+  border-bottom: 1px solid var(--dd-border);
 }
 
-.dd-mobile-submenu a {
-  min-height: 44px;
-  padding: 9px 10px;
+.dd-mobile-nav-link {
+  width: 100%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+
+  padding: 16px 8px;
+
+  background: transparent;
+  border: none;
+
+  color: var(--dd-dark);
+  font-size: 16px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.dd-mobile-nav-link:hover {
+  color: var(--dd-green);
+}
+
+/* =====================================
+   MOBILE DROPDOWN
+===================================== */
+
+.dd-mobile-submenu {
+  display: none;
+  padding: 0 0 12px 10px;
+}
+
+.dd-mobile-submenu.show {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dd-mobile-submenu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  padding: 12px;
+
+  background: var(--dd-light);
+  border-left: 3px solid var(--dd-accent);
   border-radius: 6px;
-  color: #626c62;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 550;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
+
+  color: var(--dd-dark);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .dd-mobile-submenu a:hover {
-  color: #315d26;
-  background: var(--dd-green-light);
+  color: var(--dd-green);
+  background: #e4efd5;
 }
 
-/* ========================================
-   MOBILE ACTIONS
-======================================== */
+/* =====================================
+   MOBILE CONTACT BUTTONS
+===================================== */
 
 .dd-mobile-actions {
   margin-top: auto;
@@ -559,226 +537,220 @@
 
 .dd-mobile-enquire {
   width: 100%;
-  min-height: 49px;
 }
 
 .dd-mobile-contact {
-  margin-top: 14px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+  margin-top: 12px;
 }
 
 .dd-mobile-contact a {
-  min-height: 45px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
+
+  padding: 12px 8px;
+
   border: 1px solid var(--dd-border);
-  border-radius: 7px;
-  background: #f8fbf6;
-  color: #315d26;
-  text-decoration: none;
+  border-radius: 8px;
+
+  color: var(--dd-dark);
   font-size: 13px;
   font-weight: 700;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
 }
 
 .dd-mobile-contact a:hover {
-  background: var(--dd-green-light);
-  border-color: var(--dd-green);
+  background: var(--dd-light);
 }
 
-/* ========================================
-   LAPTOP RESPONSIVE
-======================================== */
+/* =====================================
+   LARGE DESKTOP
+===================================== */
 
-@media (max-width: 1450px) {
+@media (min-width: 1500px) {
   .dd-main-inner {
-    width: 97%;
-    gap: 12px;
+    min-height: 110px;
+    gap: 22px;
   }
 
-  .dd-brand-logo {
-    width: 125px;
-    flex-basis: 125px;
-  }
-
-  .dd-desktop-nav {
-    gap: 2px;
+  .dd-brand {
+    width: 360px;
   }
 
   .dd-nav-link {
-    padding: 0 7px;
-    font-size: 13px;
+    font-size: 17px;
+    padding: 15px 13px;
   }
 
-  .dd-brand-text strong {
+  .dd-enquire-btn {
+    padding: 15px 22px;
     font-size: 15px;
   }
 }
 
-/* ========================================
-   TABLET
-======================================== */
+/* =====================================
+   LAPTOP
+===================================== */
 
-@media (max-width: 1050px) {
+@media (min-width: 1201px) and (max-width: 1350px) {
+  .dd-main-inner {
+    gap: 8px;
+    padding: 10px 1.5%;
+  }
+
+  .dd-brand {
+    width: 235px;
+  }
+
+  .dd-nav-link {
+    font-size: 14px;
+    padding: 12px 6px;
+    gap: 3px;
+  }
+
+  .dd-enquire-btn {
+    font-size: 13px;
+    padding: 12px 12px;
+  }
+}
+
+/* =====================================
+   TABLET AND SMALL LAPTOP
+===================================== */
+
+@media (max-width: 1200px) {
   .dd-desktop-nav,
   .dd-main-inner > .dd-enquire-btn {
     display: none;
   }
 
+  .dd-mobile-toggle {
+    display: inline-flex;
+  }
+
   .dd-main-inner {
     min-height: 82px;
-    width: 94%;
-  }
-
-  .dd-brand-logo {
-    width: 120px;
-    height: 70px;
-    flex-basis: 120px;
-  }
-
-  .dd-brand-text strong {
-    font-size: 16px;
-  }
-
-  .dd-mobile-toggle {
-    display: flex;
-  }
-}
-
-/* ========================================
-   MOBILE
-======================================== */
-
-@media (max-width: 600px) {
-  .dd-topbar-inner {
-    width: 92%;
-    min-height: 33px;
-  }
-
-  .dd-topbar-message {
-    font-size: 10px;
-  }
-
-  .dd-topbar-links {
-    gap: 12px;
-  }
-
-  .dd-topbar-links a {
-    font-size: 10px;
-  }
-
-  .dd-topbar-links a:first-child span {
-    display: none;
-  }
-
-  .dd-main-inner {
-    width: 92%;
-    min-height: 75px;
-    gap: 8px;
+    padding: 9px 4%;
   }
 
   .dd-brand {
-    gap: 7px;
+    width: 300px;
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 768px) {
+  .dd-topbar-inner {
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 12px;
   }
 
-  .dd-brand-logo {
-    width: 100px;
-    height: 62px;
-    flex-basis: 100px;
+  .dd-topbar-message {
+    display: none;
   }
 
-  .dd-brand-text {
-    gap: 4px;
+  .dd-topbar-links {
+    gap: 18px;
   }
 
-  .dd-brand-text strong {
+  .dd-topbar-links a {
     font-size: 12px;
   }
 
-  .dd-brand-text span {
-    font-size: 8px;
-    letter-spacing: 0.8px;
+  .dd-main-inner {
+    min-height: 72px;
+    padding: 8px 16px;
+    gap: 12px;
+  }
+
+  .dd-brand {
+    width: 260px;
   }
 
   .dd-mobile-toggle {
     width: 42px;
     height: 42px;
   }
-
-  .dd-mobile-panel {
-    width: min(450px, 92%);
-    padding-right: 18px;
-    padding-left: 18px;
-  }
-
-  .dd-mobile-panel-heading {
-    margin-right: -18px;
-    margin-left: -18px;
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
-  .dd-mobile-panel-heading .dd-brand-logo {
-    width: 90px;
-    height: 60px;
-    flex-basis: 90px;
-  }
 }
 
-/* ========================================
-   SMALL MOBILE
-======================================== */
+/* =====================================
+   MOBILE
+===================================== */
 
-@media (max-width: 380px) {
-  .dd-topbar-message {
-    font-size: 9px;
+@media (max-width: 480px) {
+  .dd-main-inner {
+    min-height: 66px;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .dd-brand {
+    width: min(240px, calc(100% - 54px));
   }
 
   .dd-topbar-links {
-    gap: 8px;
+    gap: 14px;
   }
 
-  .dd-main-inner {
-    min-height: 70px;
-  }
-
-  .dd-brand-logo {
-    width: 82px;
-    height: 55px;
-    flex-basis: 82px;
-  }
-
-  .dd-brand-text strong {
-    font-size: 11px;
-  }
-
-  .dd-brand-text span {
-    font-size: 7px;
-    letter-spacing: 0.5px;
+  .dd-mobile-panel {
+    padding: 14px;
   }
 
   .dd-mobile-toggle {
-    width: 39px;
-    height: 39px;
+    width: 40px;
+    height: 40px;
   }
 }
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+  .dd-main-inner {
+    padding: 7px 10px;
+  }
+
+  .dd-brand {
+    width: min(205px, calc(100% - 50px));
+  }
+
+  .dd-topbar-links a {
+    font-size: 11px;
+  }
+
+  .dd-mobile-panel {
+    padding: 12px;
+  }
+}
+
+/* =====================================
+   DESKTOP RESET
+===================================== */
+
+@media (min-width: 1201px) {
+  .dd-mobile-panel,
+  .dd-mobile-backdrop {
+    display: none;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .dd-header *,
   .dd-header *::before,
   .dd-header *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition: none !important;
+    animation: none !important;
   }
 }

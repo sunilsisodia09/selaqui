@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -19,7 +18,7 @@ export default function PageHero({
   eyebrow = "DISCOVER DDPS",
   description,
   video = "/videos/campus.mp4",
-  poster = "/images/dc.png",
+  poster = "/images/dc.jpeg",
 }: PageHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -28,27 +27,43 @@ export default function PageHero({
 
     if (!videoElement) return;
 
-    videoElement.muted = true;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
 
-    const playVideo = async () => {
-      try {
-        await videoElement.play();
-      } catch {
-        // Autoplay can be restricted by browser settings.
+    const playVideo = () => {
+      if (reducedMotion.matches) {
+        videoElement.pause();
+        return;
       }
+
+      videoElement.muted = true;
+
+      videoElement.play().catch(() => {
+        // Poster remains visible if autoplay is blocked.
+      });
     };
 
     playVideo();
 
+    reducedMotion.addEventListener("change", playVideo);
+
     return () => {
       videoElement.pause();
+      reducedMotion.removeEventListener("change", playVideo);
     };
   }, [video]);
 
   return (
-    <section className="page-hero" aria-label={`${title} page banner`}>
-      {/* Background video */}
-      <div className="page-hero-video-wrap">
+    <section
+      className="page-hero"
+      aria-label={`${title} page banner`}
+      style={{
+        backgroundImage: `url("${poster}")`,
+      }}
+    >
+      {/* Full Width Background Video */}
+      <div className="page-hero-video-wrap" aria-hidden="true">
         <video
           ref={videoRef}
           className="page-hero-video"
@@ -56,7 +71,7 @@ export default function PageHero({
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster={poster}
           aria-hidden="true"
         >
@@ -64,19 +79,32 @@ export default function PageHero({
         </video>
       </div>
 
-      {/* Background overlays */}
-      <div className="page-hero-overlay" />
-      <div className="page-hero-pattern" />
+      {/* Background Overlay */}
+      <div className="page-hero-overlay" aria-hidden="true" />
 
-      {/* Decorative elements */}
-      <div className="page-hero-decoration page-hero-decoration-one" />
-      <div className="page-hero-decoration page-hero-decoration-two" />
+      <div className="page-hero-pattern" aria-hidden="true" />
 
-      {/* Main content */}
-      <div className="container page-hero-content">
-        <nav className="page-hero-breadcrumb" aria-label="Breadcrumb">
+      {/* Decorative Elements */}
+      <div
+        className="page-hero-decoration page-hero-decoration-one"
+        aria-hidden="true"
+      />
+
+      <div
+        className="page-hero-decoration page-hero-decoration-two"
+        aria-hidden="true"
+      />
+
+      {/* Main Content */}
+      <div className="page-hero-content">
+        <nav
+          className="page-hero-breadcrumb"
+          aria-label="Breadcrumb"
+        >
           <Link href="/">Home</Link>
+
           <ArrowRight size={14} />
+
           <span aria-current="page">{title}</span>
         </nav>
 
@@ -89,7 +117,9 @@ export default function PageHero({
           <h1>{title}</h1>
 
           {description && (
-            <p className="page-hero-desc">{description}</p>
+            <p className="page-hero-desc">
+              {description}
+            </p>
           )}
 
           <div className="page-hero-accent" aria-hidden="true">
@@ -100,11 +130,16 @@ export default function PageHero({
         </div>
       </div>
 
-      {/* Bottom information bar */}
+      {/* Bottom Information Bar */}
       <div className="page-hero-bottom">
         <div className="page-hero-bottom-inner">
-          <span>✦ LEARNING TODAY, LEADING TOMORROW</span>
-          <span>PITHUWALA · DEHRADUN · UTTARAKHAND</span>
+          <span>
+            ✦ LEARNING TODAY, LEADING TOMORROW
+          </span>
+
+          <span>
+            PITHUWALA · DEHRADUN · UTTARAKHAND
+          </span>
         </div>
       </div>
     </section>

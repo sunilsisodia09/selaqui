@@ -1,19 +1,38 @@
-
 "use client";
 
-import { useState } from "react";
-import { Play, X, Quote, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+
+import {
+  Play,
+  X,
+  Quote,
+  ArrowUpRight,
+  GraduationCap,
+  Users,
+} from "lucide-react";
+
 import "./HomeTestimonials.css";
 
-const testimonials = [
+type Testimonial = {
+  name: string;
+  role: string;
+  category: string;
+  video: string;
+  thumbnail: string;
+  quote: string;
+};
+
+const testimonials: Testimonial[] = [
   {
     name: "Parent Testimonial",
     role: "Parent Experience",
     category: "Parents",
     video: "/videos/testimonial-1.mp4",
     thumbnail: "/images/testimonials/parent-1.jpg",
-    quote: "A positive learning environment where children are encouraged to grow.",
+    quote:
+      "A positive learning environment where children are encouraged to grow.",
   },
   {
     name: "Student Testimonial",
@@ -21,7 +40,8 @@ const testimonials = [
     category: "Students",
     video: "/videos/testimonial-2.mp4",
     thumbnail: "/images/testimonials/student-1.jpg",
-    quote: "A place to learn new things, explore interests and build confidence.",
+    quote:
+      "A place to learn new things, explore interests and build confidence.",
   },
   {
     name: "Parent Testimonial",
@@ -29,91 +49,174 @@ const testimonials = [
     category: "Parents",
     video: "/videos/testimonial-3.mp4",
     thumbnail: "/images/testimonials/parent-2.jpg",
-    quote: "We value the care, guidance and learning environment at DDPS.",
+    quote:
+      "We value the care, guidance and learning environment at DDPS.",
   },
 ];
 
 export default function HomeTestimonials() {
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [activeVideo, setActiveVideo] =
+    useState<Testimonial | null>(null);
+
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setActiveVideo(null);
+      }
+    }
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleEscape);
+      lastTriggerRef.current?.focus();
+    };
+  }, [activeVideo]);
 
   return (
     <section className="home-testimonials">
       <div className="home-testimonials-container">
 
+        {/* SECTION HEADING */}
+
         <div className="home-testimonials-heading">
-          <div>
+          <div className="home-testimonials-heading-content">
+
             <span className="home-testimonials-eyebrow">
-              <span />
+              <span className="testimonial-eyebrow-dot" />
               VOICES OF DDPS
             </span>
 
             <h2>
               Stories That Speak,
-              <br />
-              <em>Experiences That Inspire.</em>
+              <span> Experiences That Inspire.</span>
             </h2>
 
             <p>
-              Hear from our students and parents about their experiences,
-              learning journeys and life at D.D. Public School.
+              Hear from our students and parents about their
+              experiences, learning journeys and life at
+              D.D. Public School, Dehradun.
             </p>
+
           </div>
 
-          <div className="home-testimonials-quote-icon">
-            <Quote size={38} />
+          <div
+            className="home-testimonials-quote-icon"
+            aria-hidden="true"
+          >
+            <Quote size={38} strokeWidth={1.5} />
           </div>
         </div>
 
+        {/* TESTIMONIAL CARDS */}
+
         <div className="home-testimonials-grid">
+
           {testimonials.map((item, index) => (
-            <article className="home-testimonial-card" key={item.video}>
+            <article
+              className="home-testimonial-card"
+              key={item.video}
+            >
+
+              {/* VIDEO THUMBNAIL */}
+
               <button
                 type="button"
                 className="home-testimonial-video"
-                onClick={() => setActiveVideo(item.video)}
-                aria-label={`Play ${item.name}`}
+                onClick={(event) => {
+                  lastTriggerRef.current = event.currentTarget;
+                  setActiveVideo(item);
+                }}
+                aria-label={`Play ${item.name} video ${index + 1}`}
               >
-                <img
+
+                <Image
                   src={item.thumbnail}
                   alt={`${item.name} video thumbnail`}
-                  loading="lazy"
+                  fill
+                  sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                  className="home-testimonial-thumbnail"
                 />
 
                 <span className="home-testimonial-video-overlay" />
 
+                {/* PLAY BUTTON */}
+
                 <span className="home-testimonial-play">
-                  <Play size={23} fill="currentColor" />
+                  <Play
+                    size={26}
+                    fill="currentColor"
+                    strokeWidth={1.5}
+                  />
                 </span>
+
+                {/* CARD NUMBER */}
 
                 <span className="home-testimonial-number">
-                  0{index + 1}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
+
+                {/* CATEGORY */}
 
                 <span className="home-testimonial-category">
+
+                  {item.category === "Students" ? (
+                    <GraduationCap size={15} />
+                  ) : (
+                    <Users size={15} />
+                  )}
+
                   {item.category}
+
                 </span>
+
               </button>
 
+              {/* CARD INFORMATION */}
+
               <div className="home-testimonial-info">
-                <span>{item.role}</span>
+
+                <span className="home-testimonial-role">
+                  {item.role}
+                </span>
+
                 <h3>{item.name}</h3>
-                <p>{item.quote}</p>
+
+                <p>“{item.quote}”</p>
+
               </div>
+
             </article>
           ))}
+
         </div>
 
+        {/* BOTTOM CTA */}
+
         <div className="home-testimonials-footer">
+
           <p>
             Every student's journey is a story worth celebrating.
           </p>
 
-          <Link href="/testimonials" className="home-testimonials-button">
-            View All Testimonials
-            <ArrowUpRight size={18} />
-          </Link>
+        
+
         </div>
+
       </div>
+
+      {/* VIDEO POPUP */}
 
       {activeVideo && (
         <div
@@ -121,30 +224,50 @@ export default function HomeTestimonials() {
           onClick={() => setActiveVideo(null)}
           role="presentation"
         >
+
           <div
             className="home-testimonial-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeVideo.name} video`}
             onClick={(event) => event.stopPropagation()}
           >
-            <button
-              type="button"
-              className="home-testimonial-close"
-              onClick={() => setActiveVideo(null)}
-              aria-label="Close video"
-            >
-              <X size={25} />
-            </button>
+
+            <div className="testimonial-modal-header">
+
+              <div>
+                <span>DDPS TESTIMONIAL</span>
+                <h3>{activeVideo.name}</h3>
+              </div>
+
+              <button
+                ref={closeButtonRef}
+                type="button"
+                className="home-testimonial-close"
+                onClick={() => setActiveVideo(null)}
+                aria-label="Close video"
+              >
+                <X size={24} />
+              </button>
+
+            </div>
 
             <video
-              src={activeVideo}
+              key={activeVideo.video}
+              src={activeVideo.video}
               controls
               autoPlay
               playsInline
+              className="testimonial-modal-video"
             >
               Your browser does not support video playback.
             </video>
+
           </div>
+
         </div>
       )}
+
     </section>
   );
 }

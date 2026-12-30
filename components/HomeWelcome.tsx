@@ -36,7 +36,7 @@ export default function HomeWelcome() {
         <div className="home-welcome-image-wrap">
           <div className="home-welcome-image">
             <Image
-              src="/images/welcome-school.jpg"
+              src="/images/ddps.webp"
               alt="Students learning at D.D. Public School"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"

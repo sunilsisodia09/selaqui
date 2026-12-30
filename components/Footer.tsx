@@ -16,7 +16,7 @@ import "./Footer.css";
 
 const PHONE = "7900354930";
 const WHATSAPP = "7900354930";
-const EMAIL = "ddpspithuwala.in";
+const EMAIL = "ddps.selaqui@gmail.com";
 
 const exploreLinks = [
   { label: "About the School", href: "/about" },
@@ -143,7 +143,7 @@ export default function Footer() {
 
               <span>
                 <small>OUR LOCATION</small>
-                Pithuwala, Dehradun,
+                Selaqui, Dehradun,
                 Uttarakhand, India
               </span>
             </a>
@@ -196,7 +196,7 @@ export default function Footer() {
       <div className="ddps-footer-bottom">
         <div className="ddps-footer-bottom-inner">
           <p>
-            © {new Date().getFullYear()} D.D. Public School, Pithuwala.
+            © {new Date().getFullYear()} D.D. Public School, Selaqui.
             All Rights Reserved.
           </p>
 

@@ -22,7 +22,7 @@ export default function PrincipalMessagePage() {
       <section className="principal-hero">
         <div className="principal-hero-image">
           <Image
-            src="/images/campus.jpg"
+            src="/images/dc.jpeg"
             alt="D.D. Public School campus"
             fill
             priority

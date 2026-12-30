@@ -19,7 +19,7 @@ export default function CoordinatorMessagePage() {
       <section className="coordinator-hero">
         <div className="coordinator-hero-image">
           <Image
-            src="/images/campus.jpg"
+            src="/images/dc.jpeg"
             alt="D.D. Public School campus"
             fill
             priority

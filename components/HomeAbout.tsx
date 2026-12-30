@@ -16,25 +16,28 @@ const highlights = [
     icon: BookOpen,
     title: "Quality Education",
     description:
-      "Building strong foundations through meaningful and engaging learning.",
+      "Creating strong academic foundations through meaningful and engaging learning.",
   },
   {
     icon: GraduationCap,
     title: "Holistic Development",
     description:
-      "Encouraging academics, creativity, sports and essential life skills.",
+      "Promoting academics, creativity, sports and essential life skills.",
   },
   {
     icon: HeartHandshake,
     title: "Supportive Environment",
     description:
-      "Helping every student learn, grow and develop confidence.",
+      "Encouraging every student to learn, grow and develop confidence.",
   },
 ];
 
 export default function HomeAbout() {
   return (
-    <section className="home-about-section" aria-labelledby="home-about-title">
+    <section
+      className="home-about-section"
+      aria-labelledby="home-about-title"
+    >
       <div className="home-about-container">
 
         {/* IMAGE SIDE */}
@@ -42,7 +45,7 @@ export default function HomeAbout() {
           <div className="home-about-image">
             <Image
               src="/images/dm.png"
-              alt="D.D. Public School, Pithuwala, Dehradun"
+              alt="D.D. Public School, Selaqui, Dehradun"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
             />
@@ -70,22 +73,23 @@ export default function HomeAbout() {
           </div>
 
           <h2 id="home-about-title">
-            Shaping Young Minds,
+            Inspiring Young Minds,
             <br />
-            <em>Building Bright Futures.</em>
+            <em>Creating Bright Futures.</em>
           </h2>
 
           <p className="home-about-intro">
-            Welcome to D.D. Public School, Pithuwala, Dehradun — a place
-            where learning goes beyond textbooks and every student is
-            encouraged to discover their potential.
+            Welcome to D.D. Public School, Selaqui, Dehradun — a place
+            where every child is encouraged to explore, learn and
+            discover their true potential.
           </p>
 
           <p className="home-about-description">
-            We believe education is about developing knowledge, character,
-            creativity and confidence. Our aim is to provide a positive
-            learning environment that inspires curiosity, responsibility
-            and a lifelong love of learning.
+            We believe education goes beyond textbooks and examinations.
+            It is about developing knowledge, character, creativity
+            and confidence. We aim to provide a positive and supportive
+            learning environment that inspires curiosity, builds
+            responsibility and nurtures a lifelong love of learning.
           </p>
 
           {/* SCHOOL HIGHLIGHTS */}
@@ -119,6 +123,7 @@ export default function HomeAbout() {
             </span>
           </Link>
         </div>
+
       </div>
     </section>
   );

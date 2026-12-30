@@ -3,3 +3,5 @@ node_modules
 out
 .env*
 .DS_Store
+
+public/images/vid.mp4

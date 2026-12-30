@@ -49,7 +49,7 @@ export default function ChairmanMessagePage() {
       <section className="chairman-hero">
         <div className="chairman-hero-image">
           <Image
-            src="/images/campus.jpg"
+            src="/images/dc.jpeg"
             alt="D.D. Public School campus"
             fill
             priority

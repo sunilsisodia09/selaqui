@@ -29,13 +29,13 @@ type StaffMember = {
 
 const teachers: StaffMember[] = [
   {
-    name: "Add Teacher Name",
-    designation: "Senior Teacher",
-    qualification: "Add Qualification (e.g. M.A., B.Ed.)",
+    name: "Nikita",
+    designation: "Office Executive",
+    qualification: "B.Sc (Mathematics), MBA (Pursuing), Tally ERP 9",
     subject: "English",
-    classes: "Classes VI – X",
-    experience: "Add experience",
-    image: "/images/staff/teacher-1.jpg",
+
+    experience: "1.5 Years",
+    image: "/teacher/nikita.png",
   },
   {
     name: "Add Teacher Name",
